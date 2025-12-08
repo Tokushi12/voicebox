@@ -14,12 +14,18 @@ import CreateSuggestionModal from './components/modals/CreateSuggestionModal';
 import ViewPostModal from './components/modals/ViewPostModal';
 import UpdateUserModal from './components/modals/UpdateUserModal';
 import ChangePasswordModal from './components/modals/ChangePasswordModal';
+import ReportProblemModal from './components/modals/ReportProblemModal';
+import TermsPoliciesModal from './components/modals/TermsPoliciesModal';
+import LanguageModal from './components/modals/LanguageModal';
+import ThemeModal from './components/modals/ThemeModal';
+import NotificationsModal from './components/modals/NotificationsModal';
 
 const VoiceBox = () => {
   const [currentPage, setCurrentPage] = useState('login');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showModal, setShowModal] = useState(null);
   const [showSidebar, setShowSidebar] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
   
   const [users, setUsers] = useState([]);
   const [currentUser, setCurrentUser] = useState(null);
@@ -84,6 +90,13 @@ const VoiceBox = () => {
           setCurrentUser(JSON.parse(savedCurrentUser));
           setIsLoggedIn(true);
           setCurrentPage('home');
+        }
+
+        // Load theme preference
+        const savedTheme = localStorage.getItem('voicebox_theme');
+        if (savedTheme === 'dark') {
+          setIsDarkTheme(true);
+          document.body.classList.add('dark-theme');
         }
       } catch (error) {
         console.error('Error loading data:', error);
@@ -327,6 +340,18 @@ const VoiceBox = () => {
     setShowModal('updateUser');
   };
 
+  const toggleTheme = (theme) => {
+    if (theme === 'dark') {
+      setIsDarkTheme(true);
+      document.body.classList.add('dark-theme');
+      localStorage.setItem('voicebox_theme', 'dark');
+    } else {
+      setIsDarkTheme(false);
+      document.body.classList.remove('dark-theme');
+      localStorage.setItem('voicebox_theme', 'light');
+    }
+  };
+
   const filteredPosts = posts.filter(post =>
     post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     post.description.toLowerCase().includes(searchQuery.toLowerCase())
@@ -420,14 +445,13 @@ const VoiceBox = () => {
           </div>
         </div>
 
-        {showSidebar && (
-          <Sidebar
-            currentUser={currentUser}
-            setShowModal={setShowModal}
-            handleLogout={handleLogout}
-            openUpdateUserModal={openUpdateUserModal}
-          />
-        )}
+        <Sidebar
+          currentUser={currentUser}
+          setShowModal={setShowModal}
+          handleLogout={handleLogout}
+          openUpdateUserModal={openUpdateUserModal}
+          showSidebar={showSidebar}
+        />
       </div>
 
       {showModal === 'createSuggestion' && (
@@ -463,6 +487,38 @@ const VoiceBox = () => {
           passwordForm={passwordForm}
           setPasswordForm={setPasswordForm}
           handleChangePassword={handleChangePassword}
+          onClose={() => setShowModal(null)}
+        />
+      )}
+
+      {showModal === 'reportProblem' && (
+        <ReportProblemModal
+          onClose={() => setShowModal(null)}
+        />
+      )}
+
+      {showModal === 'termsPolicies' && (
+        <TermsPoliciesModal
+          onClose={() => setShowModal(null)}
+        />
+      )}
+
+      {showModal === 'language' && (
+        <LanguageModal
+          onClose={() => setShowModal(null)}
+        />
+      )}
+
+      {showModal === 'theme' && (
+        <ThemeModal
+          isDarkTheme={isDarkTheme}
+          toggleTheme={toggleTheme}
+          onClose={() => setShowModal(null)}
+        />
+      )}
+
+      {showModal === 'notifications' && (
+        <NotificationsModal
           onClose={() => setShowModal(null)}
         />
       )}
