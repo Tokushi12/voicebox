@@ -154,7 +154,7 @@
 .header {
   background: linear-gradient(135deg, #1b1b1b 0%, #2d2d2d 100%);
   color: white;
-  padding: 1.25rem 2rem;
+  padding: 0.5rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -229,9 +229,10 @@
 }
 
 .sidebar-user-name {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: bold;
   margin-bottom: 0.5rem;
+  margin-top: 10%;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
@@ -389,6 +390,7 @@
   background-color: white;
   border-radius: 0.75rem;
   padding: 2.5rem;
+  margin-top: 6rem;
   max-width: 48rem;
   width: 100%;
   position: relative;
