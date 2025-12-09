@@ -25,13 +25,19 @@ const CreateSuggestionModal = ({ newSuggestion, setNewSuggestion, handleCreateSu
             </div>
             <div className="modal-input-col">
               <label className="modal-label">Category:</label>
-              <input
-                type="text"
-                placeholder="Category"
+              <select
                 className="modal-input"
                 value={newSuggestion.category}
                 onChange={(e) => setNewSuggestion({...newSuggestion, category: e.target.value})}
-              />
+                required
+              >
+                <option value="">Select a category</option>
+                <option value="Academic & Curriculum Concerns">Academic & Curriculum Concerns</option>
+                <option value="Campus Facilities & Maintenance">Campus Facilities & Maintenance</option>
+                <option value="School Services & Administration">School Services & Administration</option>
+                <option value="Student Activities & Campus Events">Student Activities & Campus Events</option>
+                <option value="IT & Online System Issues">IT & Online System Issues</option>
+              </select>
             </div>
           </div>
           <div>
